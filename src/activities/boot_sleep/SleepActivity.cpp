@@ -24,6 +24,7 @@
 #include "CrossPointSettings.h"
 #include "CrossPointState.h"
 #include "activities/reader/ReaderUtils.h"
+#include "activities/waveform/WaveformSleepScreen.h"
 #include "components/UITheme.h"
 #include "fontIds.h"
 #include "images/Logo120.h"
@@ -569,6 +570,8 @@ void SleepActivity::onEnter() {
   switch (SETTINGS.sleepScreen) {
     case (CrossPointSettings::SLEEP_SCREEN_MODE::BLANK):
       return renderBlankSleepScreen();
+    case (CrossPointSettings::SLEEP_SCREEN_MODE::WAVEFORM_HABITS):
+      return renderWaveformHabitsSleepScreen();
     case (CrossPointSettings::SLEEP_SCREEN_MODE::CUSTOM):
       return renderCustomSleepScreen();
     case (CrossPointSettings::SLEEP_SCREEN_MODE::COVER):
@@ -647,6 +650,11 @@ void SleepActivity::renderDefaultSleepScreen() const {
     renderer.invertScreen();
   }
 
+  renderer.displayBuffer(kSleepClean);
+}
+
+void SleepActivity::renderWaveformHabitsSleepScreen() const {
+  if (!waveform::drawHabitsSleepScreen(renderer)) return renderDefaultSleepScreen();
   renderer.displayBuffer(kSleepClean);
 }
 
